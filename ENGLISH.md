@@ -1,5 +1,7 @@
 # The family portrait nobody took
 
+[中文原文](README.md) · [Recheck the 513 listings](workshop/source-check/README.md) · [Offline exercises](workshop/GUIDE.md)
+
 A wedding party had missed one shot. The mother had a family portrait from each of her other children’s weddings. This time they had a picture with one extra person in it.
 
 The request I read on Reddit was wonderfully specific. Take one person out. Bring the family together. Keep enough detail for the finished picture to look as good as the others.
