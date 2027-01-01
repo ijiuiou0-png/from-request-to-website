@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>从求助到网站 · From a request to a website</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#172d29;font:16px/1.67 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:900px;padding:22px 24px 55px;margin:auto}header,.row,.control{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header{border-bottom:1px solid #b5bfb4;padding:3px 0 17px;color:#28584a;font-weight:650}
+h1,h2,p{margin:0}h1{font:700 clamp(31px,5vw,48px)/1.18 Georgia,"Songti SC",serif;letter-spacing:-.03em;text-wrap:balance;margin:30px 0 15px;max-width:17em}
+h2{font-size:22px;line-height:1.34;margin:4px 0 10px}p{max-width:48em}small,footer,.muted{font-size:14px;color:#475c53}
+section{background:#fffefa;border:1px solid #d6d9cd;border-radius:16px;padding:24px 28px;margin:20px 0;box-shadow:0 5px 14px #27322b04;overflow-wrap:anywhere}
+input,textarea,button,select{font:inherit;color:inherit;max-width:100%}button:disabled{opacity:.56;cursor:default}button,select{padding:7px 15px;border:1px solid #bcc9bb;border-radius:9px;background:white;cursor:pointer}
+button[aria-pressed=true],button:enabled:hover{background:#155844;border-color:#155844;color:#fff}select{min-height:42px}
+:focus-visible{outline:3px solid #d26832;outline-offset:3px}.id{font-size:12px;font-weight:750;color:#90532d;letter-spacing:.13em}
+.result{background:#e9f1e8;padding:16px 18px;margin-top:14px;border-radius:12px}strong{color:#0e5d44}output{display:block;font-size:21px;font-weight:700;line-height:1.4}output.neg{color:#9b3817}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.tabs button{font:600 15px/1.5 ui-monospace,monospace;flex:1;white-space:nowrap}
+.track{height:10px;border-radius:5px;background:#d7e0d4;margin:15px 0;overflow:hidden}.bar{height:100%;background:#197051}
+summary{font-weight:650;color:#175941;cursor:pointer}details{margin-top:16px}input[type=range]{accent-color:#17664c;width:100%;margin:18px 0}
+input[type=number],input[type=text],textarea{display:block;width:100%;border:1px solid #b7c6b9;border-radius:7px;padding:8px 10px;margin:5px 0;font-size:16px;background:#fff}textarea{resize:vertical;min-height:95px}
+select{display:block;margin-top:6px;width:100%}fieldset{padding:0;border:0;margin:15px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:15px;font-weight:550;min-width:0}.side{max-width:8rem}
+.readout{margin-top:10px;font-size:15px}ol{padding-left:22px}li{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:5px 0 12px}.tag{font-size:14px;border:1px solid #bec9b9;padding:3px 9px;border-radius:20px}
+@media(max-width:560px){main{padding:14px 14px 40px}section{padding:18px 16px;border-radius:12px}h2{font-size:20px}.result{padding:14px}.tabs button{padding:8px}fieldset{grid-template-columns:1fr;gap:7px}header button{padding:6px 10px}.tag{display:none}input[type=range]{margin:16px 0}}
+</style>
+</head>
+<body>
+<main>
+<header><span data-zh="独立站选题手记" data-en="Website field notes"></span><span class="tag" data-zh="本机练习 · 无需登录" data-en="Offline · No account"></span><button id="language" type="button">English</button></header>
+<h1 data-zh="一条求助，够不够做个网站？" data-en="Would you build a site for this one request?"></h1>
+<p data-zh="看一条求助怎样牵出另一个行业，改改报价单里的工时，再试一次可能让你放弃开发的小测试。" data-en="Follow one phrase into a different industry, change the time a photo edit takes and try a case that could rule out an idea."></p>
+<section>
+<div class="id">01 / 03</div>
+<h2 data-zh="换一个词，能找到谁？" data-en="Which request would a different word turn up?"></h2>
+<p data-zh="在同一批 604 条原文或片段里，分别搜这三个词。点一下切换结果。这里展示的是历史汇总，原帖没有打包。" data-en="Try three searches over the same 604 texts or excerpts. Each button replays a historical count. No original posts are bundled."></p>
+<div class="tabs" id="terms"><button type="button">booking</button><button type="button">clash</button><button type="button">200 tutors</button></div>
+<div class="result" aria-live="polite"><output id="hits"></output><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><p id="explain"></p></div>
+<small data-zh="色条满格代表至少命中一次的 15 条。三组有重叠，另外 589 条都没命中。" data-en="Bar scale covers the 15 records matching any term. The sets overlap. The other 589 matched none."></small>
+<details><summary data-zh="换成自己的文字试试" data-en="Try your own text"></summary>
+<p class="muted" data-zh="每行一条，粘贴脱敏片段。只在本页计算，刷新清空。不区分大小写，包含即命中，重复行照计。" data-en="One anonymous excerpt per line. Case-insensitive substring search, one count per nonempty line. Repeated rows count again. Reloading clears the form."></p>
+<label><span data-zh="求助或项目片段" data-en="Excerpts"></span><textarea id="lines" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60000" rows="5"></textarea></label>
+<label><span data-zh="搜一个词或短语" data-en="Word or phrase"></span><input type="text" id="needle" maxlength="150" spellcheck="false" autocomplete="off"></label>
+<div class="control"><button id="sample" data-zh="填入虚构示例" data-en="Load fictional examples" type="button"></button><button id="clear" data-zh="清空" data-en="Clear" type="button"></button></div>
+<output class="readout" aria-live="polite" id="localResult"></output><ol id="examples"></ol>
+</details></section>
+<section>
+<div class="id">02 / 03</div>
+<h2 data-zh="这张婚照再修半小时，还剩多少？" data-en="Can the edit take another half hour?"></h2>
+<p data-zh="按一张照片试算。假设工具和获客共 6 美元，另留售价的 14% 给手续费及退款。金额单位为美元。" data-en="One illustrative order in US dollars. Allow $6 for tools and acquisition and set aside 14% of the price for fees and refunds."></p>
+<fieldset><label><span data-zh="单张试价" data-en="Price per edit"></span><input id="price" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="29"></label><label><span data-zh="每小时人工" data-en="Hourly labor"></span><input id="rate" type="number" step="0.01" min="0" max="100000" inputmode="decimal" value="18"></label></fieldset>
+<div class="control"><label for="minutes" data-zh="沟通、修图和修改共用时" data-en="Time including messages and revisions"></label><b id="time"></b></div>
+<input id="minutes" type="range" min="0" max="180" step="1" value="35">
+<div class="control"><button id="more" data-zh="再花 30 分钟" data-en="Add 30 minutes"></button><button id="reset" data-zh="还原试算" data-en="Reset"></button></div>
+<div class="result" aria-live="polite"><output id="margin"></output><p class="muted" id="cost"></p></div>
+</section>
+<section>
+<div class="id">03 / 03</div>
+<h2 data-zh="两场活动隔一天，舞台够用吗？" data-en="Two events, one stage. Can it make both?"></h2>
+<p data-zh="虚构的两笔订单使用同一套设备。都看周日的时间，假设装车时间已计入。有些店在报价时还不知道设备何时能回来。" data-en="Two fictional orders need the same stage. Both times are on Sunday, with loading already allowed for. Some shops won’t know the return time when they quote."></p>
+<fieldset><label><span data-zh="上一单可再次出库的时间" data-en="Stage ready again"></span><select id="ready"></select></label><label><span data-zh="下一单发车时间" data-en="Next truck leaves"></span><select id="leave"></select></label></fieldset>
+<div class="result" aria-live="polite"><output id="decision"></output><p id="why"></p></div>
+<details><summary data-zh="下一步怎么拿真单测试？" data-en="How would you test this with a shop?"></summary><p data-zh="请店员给两组已隐去客户信息的旧单，一组撞期，一组刚好能接。只拿报价那一刻已知的字段，先别看结果。两组都报冲突，就会错过一笔生意。如果固定留出两小时就够，先试现有软件的预留时间设置。" data-en="Ask for two anonymized pairs, a clash and a near miss. Hide the outcome and use only fields known at quote time. Mark both as conflicts and you lose a sale. If the same two-hour buffer always works, try the existing software setting first."></p></details>
+</section>
+<footer data-zh="2027 年 1 月 1 日 · 这份练习只帮助复算和提出下一问。预算、评价和完成支付要分开记录。" data-en="January 1, 2027 · Treat a posted budget, a review and a completed payment as different kinds of evidence."></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const buttons=[...$('terms').querySelectorAll('button')];
+let lang=location.hash==='#en'?'en':'zh', selected=0;
+const say=(zh,en)=>lang==='zh'?zh:en;
+const patterns=[[1,0,0,12],[1,1,0,1],[0,1,1,1],[0,0,1,1],[0,0,0,589]];
+const total=patterns.reduce((s,r)=>s+r[3],0);
+const union=patterns.filter(r=>r.slice(0,3).some(Boolean)).reduce((s,r)=>s+r[3],0);
+function renderTerm(i){
+ selected=i;
+ const count=patterns.reduce((s,r)=>s+r[i]*r[3],0);
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ $('hits').textContent=say(count+' 条命中，共 '+total+' 条',count+' of '+total+' records matched');
+ $('bar').style.width=(100*count/union)+'%';
+ $('explain').textContent=[
+ say('既有预订，也有记账。租舞台的人用了 clashes 来形容撞期。试试把词尾去掉。','The word matched reservations and an accounting entry. A stage rental question used “clashes.” Try the shorter word.'),
+ say('舞台租赁和家教排课各一条。家教那条没有写 booking，却提到了机构有多少老师。','One stage rental question and one tutoring brief. The tutoring brief didn’t use “booking.” It gave the number of tutors.'),
+ say('两个项目号，同一天，同一家机构，规模也一样。原文各留一份，暂按一件事记。','Two project IDs, same day, same agency and scale. Keep both records and provisionally group them as one project.')
+ ][i];
+}
+function own(){
+ $('sample').disabled=Boolean($('lines').value.trim());
+ const data=$('lines').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const word=$('needle').value.trim().toLowerCase();
+ const hits=word?data.filter(x=>x.toLowerCase().includes(word)):[];
+ $('localResult').textContent=!word?say('请输入一个检索词。','Enter a search term.'):say(data.length+' 行里命中 '+hits.length+' 行。',hits.length+' matches across '+data.length+' rows.')+(hits.length>5?say(' 仅列前五条。',' First five shown.'):'');
+ $('examples').replaceChildren(...hits.slice(0,5).map(text=>{const item=document.createElement('li');item.textContent=text;return item}));
+}
+const money=amt=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(amt);
+function costs(){
+ const p=$('price').valueAsNumber,h=$('rate').valueAsNumber,m=$('minutes').valueAsNumber;
+ $('time').textContent=m+say(' 分钟',' min');
+ $('more').disabled=m>150;
+ if(!Number.isFinite(p+h)||!$('price').validity.valid||!$('rate').validity.valid){
+ $('margin').textContent=say('请填写有效的非负金额。','Enter valid nonnegative amounts.');$('cost').textContent='';return;
+ }
+ const cents=Math.round(p*100)*258-Math.round(h*100)*m*5-180000;
+ const net=Math.sign(cents)*Math.round(Math.abs(cents)/300)/100;
+ $('margin').textContent=say('扣除上述成本后剩余 ','Amount left ')+money(net);
+ $('margin').classList.toggle('neg',net<0);
+ $('cost').textContent=money(p)+' × 86% − $6.00 − '+money(h)+' × '+m+' / 60';
+}
+function choices(){
+ for(const id of ['ready','leave']){
+ const el=$(id),prev=el.options.length?el.value:(id==='ready'?'10':'8');
+ el.replaceChildren();
+ if(id==='ready')el.add(new Option(say('暂时不知道','Unknown'),'?'));
+ for(let i=0;i<24;i++)el.add(new Option(String(i).padStart(2,'0')+':00',String(i)));
+ el.value=prev;
+ }
+}
+function decision(){
+ const r=$('ready').value,d=Number($('leave').value)-Number(r);
+ const missing=r==='?';
+ $('decision').textContent=missing?say('请先问司机','Check with the driver'):d<0?say('还差 '+(-d)+' 小时','Short by '+(-d)+' h'):d===0?say('刚好赶上，没有余量','Exactly on time, no slack'):say('能接，还余 '+d+' 小时','Fits with '+d+' h to spare');
+ $('decision').classList.toggle('neg',missing||d<0);
+ $('why').textContent=missing?say('归还时间缺失，先别答应客户。','A time is missing. Hold off on confirming.'):d<0?say('问能否提前收回，或者换另一套设备。','Ask about early pickup or a second set.'):say('只核了这套设备。车辆和人员要另查。','This only checks equipment. Confirm the truck and crew separately.');
+}
+function paint(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[lang]);
+ $('language').textContent=say('English','中文');
+ renderTerm(selected);own();costs();choices();decision();
+}
+$('language').onclick=()=>{lang=say('en','zh');paint()};
+buttons.forEach((b,i)=>b.onclick=()=>renderTerm(i));
+$('sample').onclick=()=>{
+ $('lines').value=['Stage bookings can clash.','Please add clash checks for 200 tutors.','A booking report, grouped by month.'].join('\n');
+ $('needle').value='clash';own();
+};
+$('clear').onclick=()=>{$('lines').value='';$('needle').value='';own()};
+['lines','needle'].forEach(id=>$(id).oninput=own);
+['minutes','price','rate'].forEach(id=>$(id).oninput=costs);
+$('more').onclick=()=>{$('minutes').valueAsNumber+=30;costs()};
+$('reset').onclick=()=>{$('price').value='29';$('rate').value='18';$('minutes').value='35';costs()};
+['ready','leave'].forEach(id=>$(id).onchange=decision);
+function clearDrafts(){$('lines').value='';$('needle').value='';own()}
+window.addEventListener('pagehide',clearDrafts);
+window.addEventListener('pageshow',clearDrafts);
+paint();
+</script>
+</body></html>
