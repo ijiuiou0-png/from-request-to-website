@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HEADERS = ("sample_end", "topic", "topic_zh", "brief_urls", "usd_project",
+HEADERS = ("sample_end", "topic", "brief_urls", "usd_project",
            "usd_project_with_marker", "usd_project_excluding_freelancer",
            "usd_project_excluding_freelancer_with_marker")
 
@@ -32,13 +32,18 @@ def counts(path):
     cutoff = None
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
         rows = csv.reader(source, strict=True)
-        if tuple(next(rows, ())) != HEADERS:
+        columns = tuple(next(rows, ()))
+        # Accept the original public export with its extra display label, too.
+        original = HEADERS[:2] + ("topic_zh",) + HEADERS[2:]
+        if columns not in (HEADERS, original):
             raise ValueError("Header must match dec30.csv")
         seen = set()
         for row in rows:
-            if len(row) != len(HEADERS):
+            if len(row) != len(columns):
                 raise ValueError("Missing or extra columns at line %d" % rows.line_num)
-            date, topic, _, *numbers = (part.strip() for part in row)
+            if columns == original:
+                del row[2]
+            date, topic, *numbers = (part.strip() for part in row)
             if not topic or topic.casefold() in seen:
                 raise ValueError("Blank or repeated category at line %d" % rows.line_num)
             if not all(s.isascii() and s.isdecimal() for s in numbers):

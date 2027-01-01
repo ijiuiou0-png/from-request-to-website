@@ -25,8 +25,8 @@ class TestNotes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             f = Path(folder) / "new.csv"
             header = "id,source,kind,event,text\n"
-            f.write_text(header+"1,A,q,,Clash CLASH\n2,B,q,,花束\n", encoding="utf-8-sig")
-            s, h = summarize(f, ["clash", "花束"])
+            f.write_text(header+"1,A,q,,Clash CLASH\n2,B,q,,\u82b1\u675f\n", encoding="utf-8-sig")
+            s, h = summarize(f, ["clash", "\u82b1\u675f"])
             self.assertEqual((s['groups'], s['ungrouped'], sum(h.values())), (0, 2, 2))
             with self.assertRaises(ValueError):
                 summarize(f, [" "])

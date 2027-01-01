@@ -19,6 +19,19 @@ class Checks(unittest.TestCase):
         self.assertEqual(data["Product images & photos"], (95, 26, 7, 8, 4))
         self.assertEqual(data["App migration"], (57, 22, 11, 8, 5))
 
+    def test_earlier_export_with_extra_display_label(self):
+        import csv
+        with (HERE / "dec30.csv").open(encoding="utf-8-sig", newline="") as f:
+            lines = list(csv.reader(f))
+        with tempfile.TemporaryDirectory() as root:
+            data = Path(root) / "export.csv"
+            with data.open("w", encoding="utf-8-sig", newline="") as f:
+                writer = csv.writer(f)
+                for number, row in enumerate(lines):
+                    row.insert(2, "topic_zh" if number == 0 else "Extra display label")
+                    writer.writerow(row)
+            self.assertEqual(counts(data), counts(HERE / "dec30.csv"))
+
     def test_bounds(self):
         self.assertEqual(cells(0, 0, 0, 0, 0), (0, 0, 0, 0))
         for bad in [(3, 4, 0, 0, 0), (8, 5, 3, 4, 1), (7, 6, 2, 1, 2),

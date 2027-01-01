@@ -1,6 +1,6 @@
 # The family portrait nobody took
 
-[中文原文](README.md) · [Recheck the 513 listings](workshop/source-check/README.md) · [Offline exercises](workshop/GUIDE.md)
+[Start here](README.md) · [Recheck the 513 listings](workshop/source-check/README.md) · [Offline exercises](workshop/GUIDE.md)
 
 A wedding party had missed one shot. The mother had a family portrait from each of her other children’s weddings. This time they had a picture with one extra person in it.
 
@@ -84,4 +84,4 @@ Can the person giving a quote actually fill in those times? If the driver only f
 
 Written January 1, 2027. AI helped organize the research, check the examples and draft this account. The public files contain no customer photos or private correspondence.
 
-Open `workshop/index.html` locally and choose English to try the three searches, change the cost assumptions and test the stage example. For your own records, run `python3 workshop/check.py`. The original workshop code, templates and examples are under the MIT license in the workshop folder. Production code and private data are excluded. The first 21 decisions are in `notes/shortlist.md`. See `workshop/GUIDE.md` for the counting rules and `notes/sources.md` for the public source titles.
+Open `workshop/index.html` locally to try the three searches, change the cost assumptions and test the stage example. For your own records, run `python3 workshop/check.py`. The original workshop code, templates and examples are under the MIT license in the workshop folder. Production code and private data are excluded. The first 21 decisions are in `notes/shortlist.md`. See `workshop/GUIDE.md` for the counting rules and `notes/sources.md` for the public source titles.
